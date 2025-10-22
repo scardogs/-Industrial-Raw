@@ -1,0 +1,56 @@
+/* Construction Website - Industrial Theme Styles */
+
+/* Main App Container */
+.app-container {
+  min-height: 100vh;
+  background-color: var(--concrete-light);
+}
+
+/* Fade-in Animation */
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Industrial Card Components */
+.industrial-card {
+  background: white;
+  border: 2px solid var(--steel-dark);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: var(--shadow-industrial);
+  transition: all 0.3s ease;
+}
+
+.industrial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Construction Site Grid */
+.construction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+/* Industrial Section Dividers */
+.section-divider {
+  height: 4px;
+  background: linear-gradient(90deg, var(--rust-orange) 0%, var(--steel-dark) 50%, var(--rust-orange) 100%);
+  margin: 3rem 0;
+  border-radius: 2px;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  .construction-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem 0;
+  }
+  
+  .industrial-card {
+    padding: 1.5rem;
+  }
+}

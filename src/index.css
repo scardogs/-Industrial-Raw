@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600&display=swap');
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Industrial/Raw Theme - Construction Website */
+
+:root {
+  /* Industrial Color Palette */
+  --concrete-light: #f5f5f5;
+  --concrete-medium: #e0e0e0;
+  --concrete-dark: #9e9e9e;
+  --steel-dark: #2c2c2c;
+  --steel-medium: #424242;
+  --steel-light: #616161;
+  --rust-orange: #ff6b35;
+  --rust-dark: #d84315;
+  --safety-yellow: #ffeb3b;
+  --safety-red: #f44336;
+  
+  /* Typography */
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  
+  /* Base Colors */
+  color: #2c2c2c;
+  background-color: #f5f5f5;
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Industrial Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--steel-dark);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* Industrial Links */
+a {
+  font-weight: 600;
+  color: var(--rust-orange);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--rust-dark);
+  text-decoration: underline;
+}
+
+/* Industrial Buttons */
+button {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 2px solid var(--steel-dark);
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background-color: var(--steel-dark);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+button:hover {
+  background-color: var(--rust-orange);
+  border-color: var(--rust-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid var(--safety-yellow);
+  outline-offset: 2px;
+}
+
+/* Industrial Background Patterns */
+.concrete-bg {
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,0.1) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.steel-texture {
+  background: linear-gradient(135deg, var(--steel-dark) 0%, var(--steel-medium) 100%);
+}
+
+/* Utility Classes */
+.text-industrial {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.border-industrial {
+  border: 2px solid var(--steel-dark);
+}
+
+.shadow-industrial {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+  
+  button {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: var(--concrete-light);
+    background-color: var(--steel-dark);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--concrete-light);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes constructionPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes steelShine {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.construction-pulse {
+  animation: constructionPulse 2s ease-in-out infinite;
+}
+
+.steel-shine {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 200% 100%;
+  animation: steelShine 3s ease-in-out infinite;
+}
